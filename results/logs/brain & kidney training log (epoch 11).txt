@@ -1,0 +1,140 @@
+
+#######################################################################
+Please cite the following paper when using nnU-Net:
+Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021). nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature methods, 18(2), 203-211.
+#######################################################################
+ 
+
+This is the configuration used by this training:
+Configuration name: 3d_fullres
+ {'data_identifier': 'nnUNetPlans_3d_fullres', 'preprocessor_name': 'DefaultPreprocessor', 'batch_size': 2, 'patch_size': [128, 160, 112], 'median_image_size_in_voxels': [141.0, 174.0, 139.0], 'spacing': [1.0, 1.0, 1.0], 'normalization_schemes': ['ZScoreNormalization', 'ZScoreNormalization', 'ZScoreNormalization', 'ZScoreNormalization'], 'use_mask_for_norm': [True, True, True, True], 'UNet_class_name': 'PlainConvUNet', 'UNet_base_num_features': 32, 'n_conv_per_stage_encoder': [2, 2, 2, 2, 2, 2], 'n_conv_per_stage_decoder': [2, 2, 2, 2, 2], 'num_pool_per_axis': [5, 5, 4], 'pool_op_kernel_sizes': [[1, 1, 1], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 1]], 'conv_kernel_sizes': [[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]], 'unet_max_num_features': 320, 'resampling_fn_data': 'resample_data_or_seg_to_shape', 'resampling_fn_seg': 'resample_data_or_seg_to_shape', 'resampling_fn_data_kwargs': {'is_seg': False, 'order': 3, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_seg_kwargs': {'is_seg': True, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_probabilities': 'resample_data_or_seg_to_shape', 'resampling_fn_probabilities_kwargs': {'is_seg': False, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'batch_dice': False} 
+ 
+These are the global plan.json settings:
+ {'dataset_name': 'Dataset999_UnifiedTumor', 'plans_name': 'nnUNetPlans', 'original_median_spacing_after_transp': [1.0, 1.0, 1.0], 'original_median_shape_after_transp': [141, 174, 137], 'image_reader_writer': 'SimpleITKIO', 'transpose_forward': [0, 1, 2], 'transpose_backward': [0, 1, 2], 'experiment_planner_used': 'ExperimentPlanner', 'label_manager': 'LabelManager', 'foreground_intensity_properties_per_channel': {'0': {'max': 580014.3125, 'mean': 804.348112457967, 'median': 416.0, 'min': -770.0, 'percentile_00_5': -15.0, 'percentile_99_5': 5204.443713378816, 'std': 4135.909455740082}, '1': {'max': 100487.5078125, 'mean': 690.6880959820222, 'median': 343.0, 'min': 0.0, 'percentile_00_5': 0.0, 'percentile_99_5': 4781.0, 'std': 1835.5956444668846}, '2': {'max': 1905559.25, 'mean': 1345.494436338213, 'median': 414.0, 'min': 0.0, 'percentile_00_5': 0.0, 'percentile_99_5': 7797.0, 'std': 16744.598542787426}, '3': {'max': 4438107.0, 'mean': 1695.1303868139964, 'median': 631.0, 'min': 0.0, 'percentile_00_5': 0.0, 'percentile_99_5': 7407.0, 'std': 40138.058736346844}}} 
+ 
+2025-08-21 15:52:12.507091: do_dummy_2d_data_aug: False 
+2025-08-21 15:52:12.529292: Using splits from existing split file: /home/ubuntu/nnUNet_preprocessed/Dataset999_UnifiedTumor/splits_final.json 
+2025-08-21 15:52:12.529672: The split file contains 5 splits. 
+2025-08-21 15:52:12.529763: Desired fold for training: 0 
+2025-08-21 15:52:12.529828: This split has 336 training and 84 validation cases. 
+2025-08-21 15:52:12.921798: Unable to plot network architecture: 
+2025-08-21 15:52:12.921915: No module named 'hiddenlayer' 
+2025-08-21 15:52:12.934064:  
+2025-08-21 15:52:12.934194: Epoch 0 
+2025-08-21 15:52:12.934305: Current learning rate: 5e-05 
+2025-08-21 16:02:18.227280: train_loss 0.8027 
+2025-08-21 16:02:18.227515: val_loss 0.4098 
+2025-08-21 16:02:18.227638: Pseudo dice [0.8421, 0.8224, 0.0] 
+2025-08-21 16:02:18.227784: Epoch time: 605.3 s 
+2025-08-21 16:02:18.227890: Yayy! New best EMA pseudo Dice: 0.5549 
+2025-08-21 16:02:20.086736:  
+2025-08-21 16:02:20.086869: Epoch 1 
+2025-08-21 16:02:20.086984: Current learning rate: 5e-05 
+2025-08-21 16:11:09.633980: train_loss 0.268 
+2025-08-21 16:11:09.634147: val_loss 0.1462 
+2025-08-21 16:11:09.634231: Pseudo dice [0.9, 0.8925, 0.0] 
+2025-08-21 16:11:09.634319: Epoch time: 529.55 s 
+2025-08-21 16:11:09.634380: Yayy! New best EMA pseudo Dice: 0.5591 
+2025-08-21 16:11:11.827865:  
+2025-08-21 16:11:11.828058: Epoch 2 
+2025-08-21 16:11:11.828178: Current learning rate: 5e-05 
+2025-08-21 16:20:07.866293: train_loss 0.0925 
+2025-08-21 16:20:07.866508: val_loss 0.002 
+2025-08-21 16:20:07.866618: Pseudo dice [0.9086, 0.8689, 0.0] 
+2025-08-21 16:20:07.866743: Epoch time: 536.04 s 
+2025-08-21 16:20:07.866847: Yayy! New best EMA pseudo Dice: 0.5625 
+2025-08-21 16:20:10.107727:  
+2025-08-21 16:20:10.107892: Epoch 3 
+2025-08-21 16:20:10.108021: Current learning rate: 5e-05 
+2025-08-21 16:29:48.652300: train_loss -0.0041 
+2025-08-21 16:29:48.652476: val_loss -0.0282 
+2025-08-21 16:29:48.652562: Pseudo dice [0.9098, 0.8889, 0.0] 
+2025-08-21 16:29:48.652636: Epoch time: 578.55 s 
+2025-08-21 16:29:48.652724: Yayy! New best EMA pseudo Dice: 0.5662 
+2025-08-21 16:29:50.872992:  
+2025-08-21 16:29:50.873124: Epoch 4 
+2025-08-21 16:29:50.873230: Current learning rate: 4e-05 
+2025-08-21 16:39:15.048884: train_loss -0.046 
+2025-08-21 16:39:15.049067: val_loss -0.0901 
+2025-08-21 16:39:15.049153: Pseudo dice [0.9126, 0.8966, 0.0] 
+2025-08-21 16:39:15.049228: Epoch time: 564.18 s 
+2025-08-21 16:39:15.049299: Yayy! New best EMA pseudo Dice: 0.5699 
+2025-08-21 16:39:17.326472:  
+2025-08-21 16:39:17.326636: Epoch 5 
+2025-08-21 16:39:17.326796: Current learning rate: 4e-05 
+2025-08-21 16:49:00.671235: train_loss -0.0757 
+2025-08-21 16:49:00.671423: val_loss -0.0929 
+2025-08-21 16:49:00.671511: Pseudo dice [0.9196, 0.8691, 0.0] 
+2025-08-21 16:49:00.671587: Epoch time: 583.35 s 
+2025-08-21 16:49:00.671650: Yayy! New best EMA pseudo Dice: 0.5725 
+2025-08-21 16:49:03.174203:  
+2025-08-21 16:49:03.174454: Epoch 6 
+2025-08-21 16:49:03.174637: Current learning rate: 3e-05 
+2025-08-21 16:57:36.821292: train_loss -0.1186 
+2025-08-21 16:57:36.821480: val_loss -0.1322 
+2025-08-21 16:57:36.821582: Pseudo dice [0.9169, 0.8872, 0.0] 
+2025-08-21 16:57:36.821725: Epoch time: 513.65 s 
+2025-08-21 16:57:36.821820: Yayy! New best EMA pseudo Dice: 0.5754 
+2025-08-21 16:57:39.035569:  
+2025-08-21 16:57:39.035710: Epoch 7 
+2025-08-21 16:57:39.035816: Current learning rate: 3e-05 
+2025-08-21 17:07:06.436186: train_loss -0.1028 
+2025-08-21 17:07:06.436388: val_loss -0.1485 
+2025-08-21 17:07:06.436493: Pseudo dice [0.909, 0.8871, 0.0] 
+2025-08-21 17:07:06.436642: Epoch time: 567.4 s 
+2025-08-21 17:07:06.436755: Yayy! New best EMA pseudo Dice: 0.5777 
+2025-08-21 17:07:08.642598:  
+2025-08-21 17:07:08.642748: Epoch 8 
+2025-08-21 17:07:08.642857: Current learning rate: 2e-05 
+2025-08-21 17:16:42.803132: train_loss -0.1299 
+2025-08-21 17:16:42.803326: val_loss -0.1328 
+2025-08-21 17:16:42.803435: Pseudo dice [0.9113, 0.89, 0.0] 
+2025-08-21 17:16:42.803515: Epoch time: 574.16 s 
+2025-08-21 17:16:42.803579: Yayy! New best EMA pseudo Dice: 0.58 
+2025-08-21 17:16:45.044936:  
+2025-08-21 17:16:45.045068: Epoch 9 
+2025-08-21 17:16:45.045182: Current learning rate: 2e-05 
+2025-08-21 17:25:39.100442: train_loss -0.1383 
+2025-08-21 17:25:39.100637: val_loss -0.1789 
+2025-08-21 17:25:39.100752: Pseudo dice [0.9279, 0.9275, 0.0] 
+2025-08-21 17:25:39.100833: Epoch time: 534.06 s 
+2025-08-21 17:25:39.100897: Yayy! New best EMA pseudo Dice: 0.5838 
+2025-08-21 17:25:41.284316:  
+2025-08-21 17:25:41.284585: Epoch 10 
+2025-08-21 17:25:41.284720: Current learning rate: 1e-05 
+2025-08-21 17:34:17.735679: train_loss -0.1486 
+2025-08-21 17:34:17.735974: val_loss -0.1429 
+2025-08-21 17:34:17.736063: Pseudo dice [0.9152, 0.8127, 0.0] 
+2025-08-21 17:34:17.736140: Epoch time: 516.45 s 
+2025-08-21 17:34:19.266787:  
+2025-08-21 17:34:19.266946: Epoch 11 
+2025-08-21 17:34:19.267080: Current learning rate: 1e-05 
+2025-08-21 17:43:15.615176: train_loss -0.1534 
+2025-08-21 17:43:15.615385: val_loss -0.1476 
+2025-08-21 17:43:15.615475: Pseudo dice [0.9251, 0.9378, 0.0] 
+2025-08-21 17:43:15.615551: Epoch time: 536.35 s 
+2025-08-21 17:43:15.615612: Yayy! New best EMA pseudo Dice: 0.5868 
+2025-08-21 17:43:18.007611:  
+2025-08-21 17:43:18.007757: Epoch 12 
+2025-08-21 17:43:18.007849: Current learning rate: 0.0 
+2025-08-21 17:52:07.634044: train_loss -0.1531 
+2025-08-21 17:52:07.634209: val_loss -0.172 
+2025-08-21 17:52:07.634292: Pseudo dice [0.9191, 0.9209, 0.0] 
+2025-08-21 17:52:07.634366: Epoch time: 529.63 s 
+2025-08-21 17:52:07.634428: Yayy! New best EMA pseudo Dice: 0.5895 
+2025-08-21 17:52:09.841460:  
+2025-08-21 17:52:09.841609: Epoch 13 
+2025-08-21 17:52:09.841754: Current learning rate: 0.0 
+2025-08-21 18:01:39.059655: train_loss -0.1516 
+2025-08-21 18:01:39.059839: val_loss -0.1624 
+2025-08-21 18:01:39.059924: Pseudo dice [0.9243, 0.9081, 0.0] 
+2025-08-21 18:01:39.059997: Epoch time: 569.22 s 
+2025-08-21 18:01:39.060058: Yayy! New best EMA pseudo Dice: 0.5916 
+2025-08-21 18:01:41.323405:  
+2025-08-21 18:01:41.323551: Epoch 14 
+2025-08-21 18:01:41.323675: Current learning rate: 0.0 
+2025-08-21 18:10:47.341897: train_loss -0.1472 
+2025-08-21 18:10:47.342116: val_loss -0.1389 
+2025-08-21 18:10:47.342208: Pseudo dice [0.923, 0.8732, 0.0] 
+2025-08-21 18:10:47.342285: Epoch time: 546.02 s 
+2025-08-21 18:10:47.342355: Yayy! New best EMA pseudo Dice: 0.5923 

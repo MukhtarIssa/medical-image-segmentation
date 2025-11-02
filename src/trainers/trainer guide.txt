@@ -1,0 +1,8 @@
+training phase names
+
+nnUNetTrainerNoUnpackFixed2.py=phase 1 (nounpackfixed2)
+nnUNetTrainerLiverBoost.py=phase 2 (liverfocus)
+nnUNetTrainerBalanced85.py=phase 7 (Balance85)
+nnUNetTrainerCapture89.py=Phase 8 (Capture89)
+
+nnUNetTrainerBrainKidneyNoValidation.py= brain and kidney only training 

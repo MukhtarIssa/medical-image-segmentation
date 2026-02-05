@@ -1,12 +1,12 @@
 # Multi-Organ Tumour Detection using Deep Learning
 
-**MSc Computing and Informatics - First Class Honours Project**
+**Post Graduate Computing and Information Systems - Distinction Project**
 
 A deep learning approach to unified multi-organ tumour segmentation, achieving 93.15% Dice score for brain and kidney detection.
 
 ## Project Overview
 
-Medical image segmentation models typically focus on single organs, but clinical practice requires radiologists to analyze multiple structures simultaneously. This project develops a unified model capable of detecting tumours across brain, kidney, and liver tissue from individual scans.
+Medical image segmentation models typically focus on single organs, but clinical practice requires radiologists to analyse multiple structures simultaneously. This project develops a unified model capable of detecting tumours across brain, kidney, and liver tissue from individual scans.
 
 The research identified key challenges in multi-organ learning and provides insights into organ compatibility for unified segmentation architectures.
 
@@ -23,7 +23,7 @@ The brain-kidney configuration achieved superior performance and faster converge
 ## Key Findings
 
 ### Liver as Performance Bottleneck
-Despite multiple optimization strategies including aggressive loss weighting (3.5x), specialized training phases, and gradient amplification, liver segmentation remained problematic. Removing liver from the unified model improved overall convergence time by an order of magnitude while increasing average Dice score by 5.35%.
+Despite multiple optimisation strategies including aggressive loss weighting (3.5x), specialised training phases, and gradient amplification, liver segmentation remained problematic. Removing liver from the unified model improved overall convergence time by an order of magnitude while increasing average Dice score by 5.35%.
 
 ### Organ-Specific Feature Learning
 Few-shot evaluation on unseen organs (pancreas, prostate, spleen) revealed that the model learns organ-specific tumour characteristics rather than generalizable tumour features. Strong correlation (r=-0.94) between tissue homogeneity and brain tumour misclassification indicates the model associates homogeneous "blob" patterns with brain tumours specifically.
@@ -34,7 +34,7 @@ Test-time augmentation analysis showed vastly different uncertainty profiles des
 ## Methodology
 
 ### Architecture
-Built on nnU-Net 3D full-resolution U-Net with 6 encoder-decoder levels, instance normalization, and LeakyReLU activations. The architecture uses a patch size of 128x160x112 for 3D volumetric processing.
+Built on nnU-Net 3D full-resolution U-Net with 6 encoder-decoder levels, instance normalisation, and LeakyReLU activations. The architecture uses a patch size of 128x160x112 for 3D volumetric processing.
 
 ### Training Strategy
 Progressive 8-phase training approach with checkpoint loading between phases:
@@ -67,7 +67,7 @@ where Dice loss measures overlap and cross-entropy provides pixel-wise classific
 
 ## Implementation Details
 
-**3D Grad-CAM**: Extended standard Grad-CAM to volumetric medical imaging by adding hooks to the final encoder layer, computing class-specific gradients, applying global average pooling for importance weights, and using trilinear interpolation to match original resolution. Maximum intensity projections used for 3D visualization.
+**3D Grad-CAM**: Extended standard Grad-CAM to volumetric medical imaging by adding hooks to the final encoder layer, computing class-specific gradients, applying global average pooling for importance weights, and using trilinear interpolation to match original resolution. Maximum intensity projections used for 3D visualisation.
 
 **Test-Time Augmentation**: Applied 8 standard augmentations (rotations, flips, scaling) and computed voxel-wise prediction variance as uncertainty measure. Separate analysis performed for overall volume and tumour boundary regions.
 
@@ -90,7 +90,7 @@ medical-image-segmentation/
 │   │       └── fewshot.py          # Few-shot experiments
 │   └── preprocessing/              # Data preprocessing utilities
 ├── results/
-│   ├── figures/                    # Visualization outputs (9 images)
+│   ├── figures/                    # Visualisation outputs (9 images)
 │   ├── logs/                       # Training logs for all phases
 │   ├── checkpoints/                # Model weights (external link)
 │   └── fewshot_detailed_results.csv
@@ -135,7 +135,7 @@ python src/evaluation/tta.py
 python src/evaluation/fewshot/fewshot.py
 ```
 
-## Visualizations
+## Visualisations
 
 ### Training Progression
 ![Training curves](results/figures/capture89_progress.png)
@@ -149,7 +149,7 @@ python src/evaluation/fewshot/fewshot.py
 ![TTA uncertainty](results/figures/tta_uncertainty_comprehensive.png)
 *Test-time augmentation uncertainty correlation with performance*
 
-### Few-Shot Generalization
+### Few-Shot Generalisation
 ![Few-shot results](results/figures/fewshot_final_insights.png)
 *Texture homogeneity vs misclassification analysis*
 
@@ -159,11 +159,11 @@ This work provides several contributions to medical image segmentation:
 
 1. **Quantitative organ compatibility analysis**: First demonstration that certain organ combinations fundamentally limit unified model performance due to tissue characteristics.
 
-2. **Extended 3D Grad-CAM**: Adaptation of Grad-CAM for volumetric medical imaging with organ-specific attention visualization.
+2. **Extended 3D Grad-CAM**: Adaptation of Grad-CAM for volumetric medical imaging with organ-specific attention visualisation.
 
-3. **Uncertainty-performance relationship**: Characterization of boundary uncertainty patterns across organs, revealing detection strategy differences despite similar accuracy.
+3. **Uncertainty-performance relationship**: Characterisation of boundary uncertainty patterns across organs, revealing detection strategy differences despite similar accuracy.
 
-4. **Few-shot generalization limitations**: Identification of texture-based misclassification patterns indicating organ-specific rather than tumour-general feature learning.
+4. **Few-shot generalisation limitations**: Identification of texture-based misclassification patterns indicating organ-specific rather than tumour-general feature learning.
 
 ## Future Directions
 
@@ -174,17 +174,15 @@ This work provides several contributions to medical image segmentation:
 
 ## About
 
-This project was completed as my MSc dissertation in Computing and Informatics (Conversion) at Queen Mary, University of London. The dissertation received First Class Honours grading.
+This project was completed as my dissertation in Computing and Information Systems at Queen Mary, University of London. The dissertation received a Distinction.
 
-The work represents a transition from finance to machine learning, demonstrating capability to master complex technical domains and produce research-quality implementations.
+The work represents a transition from finance to machine learning, demonstrating my capability to master complex technical domains and produce research-quality implementations.
 
 **Background**:
-- MSc Computing and Informatics (in progress, expected completion 2026)
-- Dissertation: First Class Honours
+- Post Graduate Computing and Information Systems 
+- Dissertation: Distinction
 - BSc Business Management - 2:1  
-- 3.5 years professional experience in finance sector
-
-Currently completing remaining MSc modules and seeking ML engineering positions. Available to start immediately.
+- 3.5 years of professional experience in the finance sector
 
 **Contact**: Mukhtarissa27@outlook.com
 
@@ -196,8 +194,8 @@ Currently completing remaining MSc modules and seeking ML engineering positions.
   author={Mukhtar Issa},
   year={2025},
   school={Queen Mary, University of London},
-  type={MSc Thesis},
-  note={Dissertation graded First Class Honours}
+  type={Dissertation},
+  note={Dissertation graded Distinction}
 }
 ```
 
@@ -207,4 +205,4 @@ This project is released under the MIT License. See LICENSE file for details.
 
 ## Acknowledgments
 
-Built using the nnU-Net framework (Isensee et al., 2020). Datasets provided by BraTS challenge, KiTS19 challenge, and LiTS challenge organizers. Medical Segmentation Decathlon provided few-shot evaluation data.
+Built using the nnU-Net framework (Isensee et al., 2020). Datasets provided by BraTS challenge, KiTS19 challenge, and LiTS challenge organisers. Medical Segmentation Decathlon provided few-shot evaluation data.
